@@ -1,25 +1,26 @@
-# Ignore dataset and large files
-*.csv
-*.rar
-*.zip
-*.tar
-*.gz
-
-# Ignore Python cache and compiled files
+# Python
 __pycache__/
 *.pyc
+*.pyo
+*.pyd
 
-# Ignore media and database files
-media/
-db.sqlite3
+# Virtual Environment
+venv/
+env/
+
+# Django stuff
 *.log
+*.pot
+*.py[cod]
+db.sqlite3
+media/*.csv
+media/*.pkl
 
-# Ignore Jupyter and model files
-*.ipynb_checkpoints
-*.h5
-*.pkl
-*.joblib
+# IDE
+.vscode/
+.idea/
 
-# Ignore system files
-*.DS_Store
+# OS
 Thumbs.db
+*.DS_Store
+
