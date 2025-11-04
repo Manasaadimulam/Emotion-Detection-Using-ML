@@ -1,0 +1,25 @@
+# Ignore dataset and large files
+*.csv
+*.rar
+*.zip
+*.tar
+*.gz
+
+# Ignore Python cache and compiled files
+__pycache__/
+*.pyc
+
+# Ignore media and database files
+media/
+db.sqlite3
+*.log
+
+# Ignore Jupyter and model files
+*.ipynb_checkpoints
+*.h5
+*.pkl
+*.joblib
+
+# Ignore system files
+*.DS_Store
+Thumbs.db

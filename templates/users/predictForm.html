@@ -1,0 +1,122 @@
+{% extends 'users/userbase.html' %}
+{% block contents %}
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="{%static 'css/sample.css'%}"/>
+    <style>
+        .result-container {
+            margin: 20px;
+            min-height: 80px;
+            padding: 20px;
+            animation: fadeIn 0.5s ease-out;
+        }
+        .emoji-animated {
+            display: inline-block;
+            font-size: 3em;
+            margin: 0 15px;
+            vertical-align: middle;
+        }
+        .bounce { animation: bounce 2s ease infinite; }
+        .pulse { animation: pulse 1.5s ease infinite; }
+        .rotate { animation: rotate 3s linear infinite; }
+        .shake { animation: shake 0.5s ease infinite; }
+        
+        /* Specific emotion animations */
+        .neutral { animation: pulse 3s ease infinite; }
+        .love { animation: pulse 1s ease infinite; }
+        .happiness { animation: bounce 2s ease infinite; }
+        .sadness { animation: shake 2s ease infinite; }
+        .relief { animation: pulse 2s ease infinite; }
+        .hate { animation: shake 0.5s ease infinite; }
+        .anger { animation: shake 0.3s ease infinite; }
+        .fun { animation: bounce 1.5s ease infinite; }
+        .enthusiasm { animation: bounce 1s ease infinite; }
+        .surprise { animation: rotate 3s linear infinite; }
+        .empty { animation: pulse 4s ease infinite; }
+        .worry { animation: shake 3s ease infinite; }
+        .boredom { animation: pulse 5s ease infinite; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-30px);}
+            60% {transform: translateY(-15px);}
+        }
+        @keyframes pulse {
+            0% {transform: scale(1);}
+            50% {transform: scale(1.5);}
+            100% {transform: scale(1);}
+        }
+        @keyframes rotate {
+            from {transform: rotate(0deg);}
+            to {transform: rotate(360deg);}
+        }
+        @keyframes shake {
+            0%, 100% {transform: translateX(0);}
+            25% {transform: translateX(-10px);}
+            75% {transform: translateX(10px);}
+        }
+    </style>
+</head>
+<body>
+
+<h2 align="center">Text Based Emotion Detection Predict Form</h2>
+ <center>
+    <h1>Target_Class: 😠 anger (0), 😑 boredom (1), 😶 empty (2), 🤩 enthusiasm (3), 😄 fun (4), 😊 happiness (5), 😡 hate (6), ❤️ love (7), 😐 neutral (8), 😌 relief (9), 😢 sadness (10), 😲 surprise (11), 😟 worry (12)</h1>
+      <div class="result-container">
+      {% if output %}
+          <h5>Result is <font color="RED">
+          {% if output == '0' %}
+              <span class="emoji-animated shake">😠</span> anger
+          {% elif output == '1' %}
+              <span class="emoji-animated rotate">😑</span> boredom
+          {% elif output == '2' %}
+              <span class="emoji-animated pulse">😶</span> empty
+          {% elif output == '3' %}
+              <span class="emoji-animated bounce">🤩</span> enthusiasm
+          {% elif output == '4' %}
+              <span class="emoji-animated bounce">😄</span> fun
+          {% elif output == '5' %}
+              <span class="emoji-animated bounce">😊</span> happiness
+          {% elif output == '6' %}
+              <span class="emoji-animated shake">😡</span> hate
+          {% elif output == '7' %}
+              <span class="emoji-animated pulse">❤️</span> love
+          {% elif output == '8' %}
+              <span class="emoji-animated">😐</span> neutral
+          {% elif output == '9' %}
+              <span class="emoji-animated pulse">😌</span> relief
+          {% elif output == '10' %}
+              <span class="emoji-animated shake">😢</span> sadness
+          {% elif output == '11' %}
+              <span class="emoji-animated bounce">😲</span> surprise
+          {% elif output == '12' %}
+              <span class="emoji-animated shake">😟</span> worry
+          {% else %}
+              <span class="emoji-animated">{{ output }}</span>
+          {% endif %}
+          </font></h5>
+      {% endif %}
+      </div>
+        <form action="{%url 'prediction'%}" class="control-form" method="post">
+            {%csrf_token%}
+            <table class="sm-table">
+            <tr>
+                <td>Enter any Text</td>
+                <td><textarea name="tweets" required rows="7" cols="50"></textarea></td>
+            </tr>
+
+            <tr><td></td><td><button type="submit" class="btn-primary">Submit</button></td></tr>
+            </table>
+        </form>
+ </center>
+</body>
+</html>
+{% endblock %}
